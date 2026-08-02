@@ -1,0 +1,25 @@
+#!/usr/bin/env Rscript
+
+packages <- c(
+  "BiocManager", "Signac", "Seurat", "SeuratObject", "Rsamtools",
+  "GenomicRanges", "TFBSTools", "motifmatchr", "BSgenome", "rtracklayer",
+  "biovizBase", "Biostrings", "fgsea"
+)
+
+cat("component\tversion\n")
+cat("R\t", as.character(getRversion()), "\n", sep = "")
+cat("Bioconductor\t", as.character(BiocManager::version()), "\n", sep = "")
+for (package in packages[-1]) {
+  cat(package, "\t", as.character(packageVersion(package)), "\n", sep = "")
+}
+
+command_version <- function(command, args) {
+  value <- suppressWarnings(system2(command, args, stdout = TRUE, stderr = TRUE))
+  if (!length(value)) {
+    stop("no version output from ", command)
+  }
+  value[[1]]
+}
+
+cat("MACS3\t", command_version("macs3", "--version"), "\n", sep = "")
+cat("fragtk\t", command_version("fragtk", "--version"), "\n", sep = "")
