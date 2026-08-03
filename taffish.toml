@@ -2,7 +2,7 @@
 name = "signac"
 kind = "tool"
 version = "1.17.1"
-release = 1
+release = 2
 license = "Apache-2.0"
 main = "src/main.taf"
 
@@ -17,7 +17,7 @@ pipe = true
 command_mode = true
 
 [container]
-image = "ghcr.io/taffish/signac:1.17.1-r1"
+image = "ghcr.io/taffish/signac:1.17.1-r2"
 dockerfile = "docker/Dockerfile"
 build_platforms = "linux/amd64,linux/arm64"
 
@@ -47,4 +47,4 @@ watch = "tags"
 backend = "docker"
 timeout = 1200
 exist = ["R", "Rscript", "signac-runtime-info", "macs2", "macs3", "fragtk", "bgzip", "tabix", "python", "python3", "bash", "grep", "gzip", "ldd"]
-test = ["Rscript /opt/signac/share/testdata/signac-smoke.R identity | grep -Fx 'signac_identity_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R core | grep -Fx 'signac_core_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R fragments | grep -Fx 'signac_fragments_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R peaks | grep -Fx 'signac_peaks_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R qc | grep -Fx 'signac_qc_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R plot | grep -Fx 'signac_plot_ok' >/dev/null"]
+test = ["Rscript /opt/signac/share/testdata/signac-smoke.R identity | grep -Fx 'signac_identity_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R runtime | grep -Fx 'signac_runtime_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R core | grep -Fx 'signac_core_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R fragments | grep -Fx 'signac_fragments_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R peaks | grep -Fx 'signac_peaks_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R qc | grep -Fx 'signac_qc_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R plot | grep -Fx 'signac_plot_ok' >/dev/null"]

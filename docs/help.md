@@ -1,4 +1,4 @@
-signac 1.17.1-r1
+signac 1.17.1-r2
 
 Purpose:
   Run the complete Signac R package for single-cell chromatin and scATAC-seq

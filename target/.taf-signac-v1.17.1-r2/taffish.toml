@@ -1,0 +1,50 @@
+[package]
+name = "signac"
+kind = "tool"
+version = "1.17.1"
+release = 2
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/signac"
+
+[command]
+name = "taf-signac"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/signac:1.17.1-r2"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["single-cell", "scATAC-seq", "epigenomics", "chromatin", "R"]
+keywords = ["Signac", "scATAC-seq", "single-cell", "chromatin accessibility", "Seurat", "R", "MACS3", "fragtk", "motif analysis"]
+description = "Signac 1.17.1 R runtime for single-cell chromatin analysis with Seurat, MACS3 peak calling, fragtk QC, motif analysis, and visualization support."
+
+[upstream]
+name = "Signac"
+type = "github"
+repo = "stuart-lab/signac"
+homepage = "https://stuartlab.org/signac/"
+manual = "https://stuartlab.org/signac/articles/"
+release_url = "https://github.com/stuart-lab/signac/releases/tag/1.17.1"
+downloads = "https://github.com/stuart-lab/signac/archive/refs/tags/1.17.1.tar.gz"
+version = "1.17.1"
+commit = "12d1ff82774890b08e55b3101f36fab83e674b88"
+license = "MIT"
+citation = "Stuart et al. 2021, Single-cell chromatin state analysis with Signac, Nature Methods"
+doi = "10.1038/s41592-021-01282-5"
+pmid = "34725479"
+watch = "tags"
+
+[smoke]
+backend = "docker"
+timeout = 1200
+exist = ["R", "Rscript", "signac-runtime-info", "macs2", "macs3", "fragtk", "bgzip", "tabix", "python", "python3", "bash", "grep", "gzip", "ldd"]
+test = ["Rscript /opt/signac/share/testdata/signac-smoke.R identity | grep -Fx 'signac_identity_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R runtime | grep -Fx 'signac_runtime_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R core | grep -Fx 'signac_core_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R fragments | grep -Fx 'signac_fragments_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R peaks | grep -Fx 'signac_peaks_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R qc | grep -Fx 'signac_qc_ok' >/dev/null", "Rscript /opt/signac/share/testdata/signac-smoke.R plot | grep -Fx 'signac_plot_ok' >/dev/null"]

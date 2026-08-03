@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/signac:1.17.1-r2>
+Rscript ::*ARGV*::

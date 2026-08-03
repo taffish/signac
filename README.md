@@ -7,9 +7,9 @@ analysis and exploration of single-cell chromatin data, especially scATAC-seq.
 
 - App name: `signac`
 - Command: `taf-signac`
-- TAFFISH version: `1.17.1-r1`
+- TAFFISH version: `1.17.1-r2`
 - App kind: `tool`
-- Container image: `ghcr.io/taffish/signac:1.17.1-r1`
+- Container image: `ghcr.io/taffish/signac:1.17.1-r2`
 - R version: `4.6.0`
 - Bioconductor version: `3.23`
 - Upstream Signac version: `1.17.1`
@@ -130,7 +130,7 @@ Follow the upstream vignettes for assay-specific workflows.
 The app uses the standard thin TAFFISH wrapper:
 
 ```taf
-<taf-app:container:ghcr.io/taffish/signac:1.17.1-r1>
+<taf-app:container:ghcr.io/taffish/signac:1.17.1-r2>
 Rscript ::*ARGV*::
 ```
 
@@ -206,11 +206,12 @@ scripts when resource limits matter.
 
 ## Testing
 
-Build-time checks verify package identity, required R namespaces, key Signac
-functions, helper versions, and dynamic-library completeness. Independent
-offline smoke tests then cover:
+Build-time checks are deliberately limited to package identity, helper
+versions, the runtime manifest, and dynamic-library completeness. Independent
+offline smoke tests carry the functional coverage and cover:
 
 - exact Signac, R, and Bioconductor identity
+- the machine-readable runtime manifest and bundled helper versions
 - TF-IDF, feature selection, and LSI on package-bundled example data
 - fragment indexing access and `FeatureMatrix()` quantification
 - a tiny real `CallPeaks()` path through the bundled MACS3 executable

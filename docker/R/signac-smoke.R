@@ -2,7 +2,7 @@
 
 args <- commandArgs(trailingOnly = TRUE)
 mode <- if (length(args)) args[[1]] else "all"
-valid_modes <- c("identity", "core", "fragments", "peaks", "qc", "plot", "buildtime", "all")
+valid_modes <- c("identity", "runtime", "core", "fragments", "peaks", "qc", "plot", "buildtime", "all")
 if (!(mode %in% valid_modes)) {
   stop("unknown smoke mode: ", mode)
 }
@@ -60,6 +60,20 @@ run_identity <- function() {
   stopifnot(any(grepl("3.0.4", macs_version, fixed = TRUE)))
   stopifnot(any(grepl("1.6.0", fragtk_version, fixed = TRUE)))
   cat("signac_identity_ok\n")
+}
+
+run_runtime <- function() {
+  info <- system2("signac-runtime-info", stdout = TRUE, stderr = TRUE)
+  stopifnot(all(c(
+    "R\t4.6.0",
+    "Bioconductor\t3.23",
+    "Signac\t1.17.1"
+  ) %in% info))
+  macs_version <- info[startsWith(info, "MACS3\t")]
+  fragtk_version <- info[startsWith(info, "fragtk\t")]
+  stopifnot(length(macs_version) == 1L, grepl("3.0.4", macs_version, fixed = TRUE))
+  stopifnot(length(fragtk_version) == 1L, grepl("1.6.0", fragtk_version, fixed = TRUE))
+  cat("signac_runtime_ok\n")
 }
 
 run_core <- function() {
@@ -161,6 +175,7 @@ run_plot <- function() {
 }
 
 if (mode == "identity") run_identity()
+if (mode == "runtime") run_runtime()
 if (mode == "core") run_core()
 if (mode == "fragments") run_fragments()
 if (mode == "peaks") run_peaks()
@@ -173,6 +188,7 @@ if (mode == "buildtime") {
 }
 if (mode == "all") {
   run_identity()
+  run_runtime()
   run_core()
   run_fragments()
   run_peaks()

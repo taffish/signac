@@ -255,8 +255,7 @@ RUN set -eux; \
     macs3 --version 2>&1 | grep -F "${MACS3_VERSION}" >/dev/null; \
     fragtk --version 2>&1 | grep -F "${FRAGTK_VERSION}" >/dev/null; \
     signac-runtime-info > /opt/signac/runtime-versions.tsv; \
-    grep -F "$(printf 'Signac\t%s' "${SIGNAC_VERSION}")" /opt/signac/runtime-versions.tsv >/dev/null; \
-    Rscript /opt/signac/share/testdata/signac-smoke.R buildtime | grep -Fx 'signac_buildtime_ok' >/dev/null
+    grep -F "$(printf 'Signac\t%s' "${SIGNAC_VERSION}")" /opt/signac/runtime-versions.tsv >/dev/null
 
 RUN set -eux; \
     find /opt/signac/R/library -type d \( -name include -o -name headers \) -prune -exec rm -rf '{}' +; \
@@ -334,8 +333,7 @@ RUN set -eux; \
     Rscript --version 2>&1 | grep -F "Rscript (R) version ${R_VERSION}" >/dev/null; \
     Rscript -e "stopifnot(as.character(BiocManager::version()) == '${BIOCONDUCTOR_VERSION}'); stopifnot(as.character(packageVersion('Signac')) == '${SIGNAC_VERSION}')"; \
     macs3 --version 2>&1 | grep -F "${MACS3_VERSION}" >/dev/null; \
-    fragtk --version 2>&1 | grep -F "${FRAGTK_VERSION}" >/dev/null; \
-    Rscript /opt/signac/share/testdata/signac-smoke.R buildtime | grep -Fx 'signac_buildtime_ok' >/dev/null
+    fragtk --version 2>&1 | grep -F "${FRAGTK_VERSION}" >/dev/null
 
 FROM scratch
 
@@ -364,12 +362,6 @@ ENV OMP_NUM_THREADS=1
 WORKDIR /data
 
 RUN set -eux; \
-    Rscript -e "stopifnot(as.character(BiocManager::version()) == '${BIOCONDUCTOR_VERSION}'); stopifnot(as.character(packageVersion('Signac')) == '${SIGNAC_VERSION}')"; \
-    macs3 --version 2>&1 | grep -F "${MACS3_VERSION}" >/dev/null; \
-    fragtk --version 2>&1 | grep -F "${FRAGTK_VERSION}" >/dev/null; \
-    Rscript /opt/signac/share/testdata/signac-smoke.R buildtime | grep -Fx 'signac_buildtime_ok' >/dev/null
-
-RUN set -eux; \
     Rscript --version 2>&1 | grep -F "Rscript (R) version ${R_VERSION}" >/dev/null; \
     Rscript -e "stopifnot(as.character(BiocManager::version()) == '${BIOCONDUCTOR_VERSION}'); stopifnot(as.character(packageVersion('Signac')) == '${SIGNAC_VERSION}')"; \
     signac-runtime-info > /opt/signac/runtime-versions.tsv; \
@@ -377,7 +369,6 @@ RUN set -eux; \
     macs2 --help 2>&1 | grep -F 'callpeak' >/dev/null; \
     macs3 --version 2>&1 | grep -F "${MACS3_VERSION}" >/dev/null; \
     fragtk --version 2>&1 | grep -F "${FRAGTK_VERSION}" >/dev/null; \
-    Rscript /opt/signac/share/testdata/signac-smoke.R buildtime | grep -Fx 'signac_buildtime_ok' >/dev/null; \
     find /opt/signac/R/library /usr/lib/R/library /opt/macs3/venv /usr/local/lib/python3.10 \
       -type f -name '*.so' -print0 | xargs -0 -r ldd > /tmp/signac-final-ldd.txt; \
     if grep -F 'not found' /tmp/signac-final-ldd.txt; then exit 1; fi; \
