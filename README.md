@@ -2,9 +2,14 @@
 
 Analyze single-cell chromatin accessibility with Signac and save the resulting R objects and plots.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Signac is developed by the [Signac project](https://stuartlab.org/signac/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `signac` · `1.17.1-r2` · [Upstream](https://stuartlab.org/signac/) · [TAFFISH Hub](https://taffish.github.io/en/apps/signac/1.17.1-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `signac` · `1.17.1-r2`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/signac/1.17.1-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/signac) and [GHCR](https://github.com/taffish/signac/pkgs/container/signac).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
