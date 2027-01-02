@@ -8,7 +8,7 @@ Signac is developed by the [Signac project](https://stuartlab.org/signac/). [TAF
 
 **TAFFISH Tool** · `signac` · `1.17.1-r2`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/signac/1.17.1-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/signac/1.17.1-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/signac) and [GHCR](https://github.com/taffish/signac/pkgs/container/signac).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
